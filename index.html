@@ -69,7 +69,8 @@ section.step.open { border-color: var(--accent); }
 .step .toggle .no { font-size: 17px; font-weight: 700; text-align: center; }
 .step .toggle .ttl { display: flex; flex-direction: column; min-width: 0; }
 .step .toggle .name { font-size: 16.5px; font-weight: 700; line-height: 1.45; }
-.step .toggle .sum { font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+.step .body .sum { margin: 12px 0 4px; padding: 8px 12px; background: var(--bg); border-radius: 6px; font-size: 14.5px; color: var(--muted); }
+.step .body .sum b { color: var(--accent); margin-right: 6px; font-weight: 700; }
 .step .toggle .chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-top: -4px; transition: transform .15s; justify-self: center; }
 .step.open .toggle .chev { transform: rotate(-135deg); margin-top: 4px; border-color: var(--accent); }
 .step .body { padding: 4px 18px 8px; border-top: 1px solid var(--line); }
@@ -471,6 +472,11 @@ STEPS.forEach(function (s) {
   bodyDiv.className = "body";
   bodyDiv.id = "s" + n + "-body";
   oldH2.remove();
+  const sum = document.createElement("p");
+  sum.className = "sum";
+  sum.innerHTML = "<b>핵심</b> ";
+  sum.appendChild(document.createTextNode(s[2]));
+  bodyDiv.appendChild(sum);
   while (sec.firstChild) bodyDiv.appendChild(sec.firstChild);
 
   const h2 = document.createElement("h2");
@@ -481,9 +487,8 @@ STEPS.forEach(function (s) {
   const owner = document.createElement("span");
   owner.className = "owner";
   paintOwner(owner, n);
-  btn.innerHTML = "<span class=\"no\">" + n + "</span><span class=\"ttl\"><span class=\"name\"></span><span class=\"sum\"></span></span>";
+  btn.innerHTML = "<span class=\"no\">" + n + "</span><span class=\"ttl\"><span class=\"name\"></span></span>";
   btn.querySelector(".name").textContent = name;
-  btn.querySelector(".sum").textContent = s[2];
   btn.appendChild(owner);
   const chev = document.createElement("span");
   chev.className = "chev";
@@ -547,7 +552,8 @@ document.addEventListener("click", function (e) {
   if (a && !a.closest("nav") && a.getAttribute("href") === location.hash) { e.preventDefault(); openFromHash(); openRules(); }
 });
 window.addEventListener("hashchange", openFromHash);
-openFromHash();
+// 처음 열 때(새로고침 포함)는 항상 모두 접힌 상태로 시작
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 
 // 라이브 등록 체크리스트: 이 브라우저에만 저장
 const KEY = "wangsanyeo-live-checks";

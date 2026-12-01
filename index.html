@@ -18,6 +18,9 @@
   --accent-soft: #e6ecfc;
   --todo: #b45309;
   --todo-soft: #fdf0dc;
+  --p-common: #475467; --p-common-soft: #eceef2;
+  --p-hyeri: #1f4fd8; --p-hyeri-soft: #e6ecfc;
+  --p-inhee: #b42369; --p-inhee-soft: #fce7f1;
   --font: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
@@ -25,12 +28,14 @@
   :root:not([data-theme="light"]) {
     --bg: #14171f; --card: #1c202b; --ink: #eceef4; --muted: #a2a9ba; --line: #2f3545;
     --accent: #7ea2ff; --accent-soft: #232b45; --todo: #f0b35a; --todo-soft: #3a2f1c;
+    --p-common: #c3c8d4; --p-common-soft: #2c313d; --p-hyeri: #7ea2ff; --p-hyeri-soft: #232b45; --p-inhee: #f58bbb; --p-inhee-soft: #43202f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #14171f; --card: #1c202b; --ink: #eceef4; --muted: #a2a9ba; --line: #2f3545;
   --accent: #7ea2ff; --accent-soft: #232b45; --todo: #f0b35a; --todo-soft: #3a2f1c;
+    --p-common: #c3c8d4; --p-common-soft: #2c313d; --p-hyeri: #7ea2ff; --p-hyeri-soft: #232b45; --p-inhee: #f58bbb; --p-inhee-soft: #43202f;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -56,6 +61,9 @@ nav a b { color: var(--accent); margin-right: 4px; }
 
 .owner { display: inline-block; font-size: 13px; padding: 1px 10px; border-radius: 999px; background: var(--todo-soft); color: var(--todo); white-space: nowrap; }
 .owner.set { background: var(--accent-soft); color: var(--accent); }
+.owner[data-name="공통"] { background: var(--p-common-soft); color: var(--p-common); }
+.owner[data-name="혜리"] { background: var(--p-hyeri-soft); color: var(--p-hyeri); }
+.owner[data-name="인희"] { background: var(--p-inhee-soft); color: var(--p-inhee); }
 
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 10px; font-size: 14px; color: var(--muted); }
 .toolbar .btn { flex: 0 0 auto; }
@@ -442,7 +450,7 @@ const STEPS = [
 
 function paintOwner(el, n) {
   el.textContent = OWNERS[n] ? OWNERS[n] : "미정";
-  if (OWNERS[n]) el.classList.add("set");
+  if (OWNERS[n]) { el.classList.add("set"); el.setAttribute("data-name", OWNERS[n]); }
 }
 
 // 단계 카드를 펼침형으로 구성: 제목줄(번호·단계명·핵심·담당)을 누르면 아래 내용이 열림

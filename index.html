@@ -152,8 +152,114 @@ footer { color: var(--muted); font-size: 13.5px; padding: 18px 0 48px; }
 
   <!-- 2 -->
   <section class="step" id="s2">
-    <h2><span class="no">2</span> 클릭메이트 상품등록 변환 (Claude 활용)</h2>
-    <div class="meta"><span>담당</span><span class="owner" data-owner="2"></span></div>
+    <h2><span class="no">2</span> 방송 썸네일 제작</h2>
+    <div class="meta"><span>담당</span><span class="owner" data-owner="2"></span><span>도구: ChatGPT(GPT)</span></div>
+    <ol>
+      <li>ChatGPT를 열고 아래 문구를 붙여넣습니다.</li>
+      <li>[방송별 입력 사항] 4가지를 이번 방송에 맞게 채웁니다.</li>
+      <li>원하는 디자인이 있으면 참고 이미지를 함께 첨부합니다.</li>
+      <li>생성된 이미지를 확인하고 마음에 들면 <b>다운로드</b>합니다.</li>
+      <li>다운로드한 썸네일은 4단계 라이브 등록에서 올립니다.</li>
+    </ol>
+    <div class="copybox">
+      <div class="bar"><span>썸네일 제작 문구</span><button class="btn copy" data-target="txt-thumb" type="button">복사</button></div>
+      <pre id="txt-thumb">라이브커머스 홍보용 썸네일 제작
+
+- 주요 후킹 문구가 한눈에 들어오도록 강조
+- 모바일에서도 텍스트가 잘 보이도록 가독성 확보
+- 전형적인 AI 디자인이 아닌, 전문 디자이너가 제작한 느낌
+- 기존에 제작했던 썸네일과 비슷한 배경, 레이아웃, 디자인을 반복하지 않고, 아래 메인 컬러와 상품 특성에 맞춰 새롭게 구성
+- 이미지 비율은 4:5 세로형
+
+[방송별 입력 사항]
+- 창고 이름:
+- 후킹하고자 하는 주요 텍스트:
+- 메인 컬러 및 전체적인 컬러감:
+- 주요 상품들:</pre>
+    </div>
+    <div class="note">컬러감은 "레드 계열의 강렬한 느낌", "옐로우 계열의 밝고 경쾌한 느낌", "블랙과 골드 조합의 고급스러운 느낌"처럼 간단하게 적으면 됩니다.</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="s3">
+    <h2><span class="no">3</span> 마케팅 소통</h2>
+    <div class="meta"><span>담당</span><span class="owner" data-owner="3"></span></div>
+    <ul>
+      <li>방송 관련 일정과 정보를 마케팅 쪽에 전달하고 소통합니다.</li>
+      <li>소통 창구와 연락 담당자: <b>엔터넥스트 정우영과장</b></li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="s4">
+    <h2><span class="no">4</span> 라이브 등록</h2>
+    <div class="meta"><span>담당</span><span class="owner" data-owner="4"></span><span>위치: 클릭메이트 셀러 관리자 페이지</span></div>
+    <div class="note">지금은 아래 순서대로 직접 등록합니다. 이후 에이전트로 더 쉽게 등록하도록 세팅할 예정이며, 바뀌면 이 단계를 갱신합니다.</div>
+    <button class="btn reset" id="resetChecks" type="button">체크 모두 해제</button>
+    <ol class="check" id="checklist">
+      <li><input type="checkbox" id="chk0"><label for="chk0"><span class="n">1</span>라이브 예약: 날짜, 시간, 인원수를 입력하고 카톡 발송으로 예약합니다.</label></li>
+      <li><input type="checkbox" id="chk1"><label for="chk1"><span class="n">2</span>예약 후 세부정보를 등록합니다.</label></li>
+      <li><input type="checkbox" id="chk2"><label for="chk2"><span class="n">3</span>제목을 작성합니다.</label></li>
+      <li><input type="checkbox" id="chk3"><label for="chk3"><span class="n">4</span>만들어 둔 썸네일을 등록합니다.</label></li>
+      <li><input type="checkbox" id="chk4"><label for="chk4"><span class="n">5</span>라이브 필독 공지를 셀러페이지 공지사항에서 복사해 붙여넣습니다. (단골맺기 내용만 제외)</label></li>
+      <li><input type="checkbox" id="chk5"><label for="chk5"><span class="n">6</span>자동결제를 사용으로 두고, 결제가능기한에 맞춰 설정합니다.</label></li>
+      <li><input type="checkbox" id="chk6"><label for="chk6"><span class="n">7</span>배송비 4,000원, 반품 편도 4,000원으로 설정합니다.</label></li>
+      <li><input type="checkbox" id="chk7"><label for="chk7"><span class="n">8</span>취소티켓은 현재 5개씩 설정합니다.</label></li>
+      <li><input type="checkbox" id="chk8"><label for="chk8"><span class="n">9</span>동시송출은 사용하지 않습니다.</label></li>
+      <li><input type="checkbox" id="chk9"><label for="chk9"><span class="n">10</span>저장합니다.</label></li>
+    </ol>
+
+    <h3>라이브 필독 공지 (복사해서 사용)</h3>
+    <p>셀러페이지 공지사항에서 복사해 붙여넣을 때 <b>단골맺기 내용만 빼고</b> 붙여넣습니다. 공지 본문은 아래 내용을 씁니다.</p>
+    <div class="copybox">
+      <div class="bar"><span>공지사항 본문</span><button class="btn copy" data-target="txt-notice" type="button">복사</button></div>
+      <pre id="txt-notice">🔹 구매 방법
+· 방송 중 구매창 → [구매하기] 클릭
+· 취소·변경은 방송 중 취소티켓으로만 가능
+· 방송 종료 후 추가 주문·옵션 변경 절대 불가
+
+🔹 결제 안내
+· 카드·현금 모두 가능 (수수료 저희 부담)
+· 정산서는 방송 종료 후 카톡 자동 발송
+· 정해진 기한 내 입금 필수
+· 무통장 입금: 신한 110-634-328487 (장인희)
+· 입금자명 = 주문 수령인과 동일하게 부탁드려요
+
+🔹 현금영수증
+· 카드 결제 시 결제 단계에서 바로 신청
+· 무통장 입금 시 필요하면 [문의하기]로 요청
+
+🔹 배송 안내
+· 기본 배송비 4,000원 (제주 +3,000 / 산간 +5,000)
+· 배송 정보는 '내 주문'에서 꼭 확인·입력
+· 주문 후 1~2주 소요 (상품·라이브에 따라 변동, 공휴일 제외)
+· 입고·결제 순서대로 순차 발송
+· 배송지 변경은 발송 전 미리 [문의하기]로 알려주세요
+
+🔹 처음 이용하시는 분
+· 클릭메이트 앱 설치 후 '정보 변경'에서 주소 먼저 입력
+· '내 주문' 탭에서 배송 정보 확인·수정 가능
+· 색상,사이즈 (옵션)변경 -&gt; 취소티켓 사용 후 재구매만 가능
+   (클릭메이트 시스템상 변경불가합니다)
+· 입금 완료 후 별도 확인 연락은 어려운 점 참고해 주세요 🙏
+
+🔹 반품/교환 안내
+· 라이브 특가 상품 특성상 단순 변심 반품 불가 (신중한 구매 부탁드려요)
+· 단, 불량/오배송은 [문의하기] 확인 후 교환·환불 안내
+· 수령 후 7일 이내 [문의하기]로 접수
+
+🔹 안내 및 문의
+· 상품·주문 문의는 셀러 페이지 [문의하기] 이용
+· 노쇼·비매너 고객은 입장 제한될 수 있어요
+· 본 공지사항은 구매 전 반드시 확인 부탁드리며, 미확인으로 발생하는 불이익에 대해서는 책임지기 어려운 점 양해 부탁드려요</pre>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="s5">
+    <h2><span class="no">5</span> 상품리스트 변환 및 등록 (Claude 활용)</h2>
+    <div class="meta"><span>담당</span><span class="owner" data-owner="5"></span></div>
+    <div class="note">4단계 라이브 등록을 마친 뒤에 진행합니다.</div>
     <p>업체마다 양식이 다른 방송상품리스트를 Claude에게 맡겨 클릭메이트 양식으로 한 번에 바꿉니다. 먼저 <b>A. 최초 1회 세팅</b>을 해 두면, 그다음부터는 <b>B. 방송마다 할 일</b>만 하면 됩니다.</p>
 
     <h3>준비물</h3>
@@ -301,111 +407,6 @@ footer { color: var(--muted); font-size: 13.5px; padding: 18px 0 48px; }
     </details>
   </section>
 
-  <!-- 3 -->
-  <section class="step" id="s3">
-    <h2><span class="no">3</span> 방송 썸네일 제작</h2>
-    <div class="meta"><span>담당</span><span class="owner" data-owner="3"></span><span>도구: ChatGPT(GPT)</span></div>
-    <ol>
-      <li>ChatGPT를 열고 아래 문구를 붙여넣습니다.</li>
-      <li>[방송별 입력 사항] 4가지를 이번 방송에 맞게 채웁니다.</li>
-      <li>원하는 디자인이 있으면 참고 이미지를 함께 첨부합니다.</li>
-      <li>생성된 이미지를 확인하고 마음에 들면 <b>다운로드</b>합니다.</li>
-      <li>다운로드한 썸네일은 5단계 라이브 등록에서 올립니다.</li>
-    </ol>
-    <div class="copybox">
-      <div class="bar"><span>썸네일 제작 문구</span><button class="btn copy" data-target="txt-thumb" type="button">복사</button></div>
-      <pre id="txt-thumb">라이브커머스 홍보용 썸네일 제작
-
-- 주요 후킹 문구가 한눈에 들어오도록 강조
-- 모바일에서도 텍스트가 잘 보이도록 가독성 확보
-- 전형적인 AI 디자인이 아닌, 전문 디자이너가 제작한 느낌
-- 기존에 제작했던 썸네일과 비슷한 배경, 레이아웃, 디자인을 반복하지 않고, 아래 메인 컬러와 상품 특성에 맞춰 새롭게 구성
-- 이미지 비율은 4:5 세로형
-
-[방송별 입력 사항]
-- 창고 이름:
-- 후킹하고자 하는 주요 텍스트:
-- 메인 컬러 및 전체적인 컬러감:
-- 주요 상품들:</pre>
-    </div>
-    <div class="note">컬러감은 "레드 계열의 강렬한 느낌", "옐로우 계열의 밝고 경쾌한 느낌", "블랙과 골드 조합의 고급스러운 느낌"처럼 간단하게 적으면 됩니다.</div>
-  </section>
-
-  <!-- 4 -->
-  <section class="step" id="s4">
-    <h2><span class="no">4</span> 마케팅 소통</h2>
-    <div class="meta"><span>담당</span><span class="owner" data-owner="4"></span></div>
-    <ul>
-      <li>방송 관련 일정과 정보를 마케팅 쪽에 전달하고 소통합니다.</li>
-      <li>소통 창구와 연락 담당자: <b>엔터넥스트 정우영과장</b></li>
-    </ul>
-  </section>
-
-  <!-- 5 -->
-  <section class="step" id="s5">
-    <h2><span class="no">5</span> 라이브 등록</h2>
-    <div class="meta"><span>담당</span><span class="owner" data-owner="5"></span><span>위치: 클릭메이트 셀러 관리자 페이지</span></div>
-    <div class="note">지금은 아래 순서대로 직접 등록합니다. 이후 에이전트로 더 쉽게 등록하도록 세팅할 예정이며, 바뀌면 이 단계를 갱신합니다.</div>
-    <button class="btn reset" id="resetChecks" type="button">체크 모두 해제</button>
-    <ol class="check" id="checklist">
-      <li><input type="checkbox" id="chk0"><label for="chk0"><span class="n">1</span>라이브 예약: 날짜, 시간, 인원수를 입력하고 카톡 발송으로 예약합니다.</label></li>
-      <li><input type="checkbox" id="chk1"><label for="chk1"><span class="n">2</span>예약 후 세부정보를 등록합니다.</label></li>
-      <li><input type="checkbox" id="chk2"><label for="chk2"><span class="n">3</span>제목을 작성합니다.</label></li>
-      <li><input type="checkbox" id="chk3"><label for="chk3"><span class="n">4</span>만들어 둔 썸네일을 등록합니다.</label></li>
-      <li><input type="checkbox" id="chk4"><label for="chk4"><span class="n">5</span>라이브 필독 공지를 셀러페이지 공지사항에서 복사해 붙여넣습니다. (단골맺기 내용만 제외)</label></li>
-      <li><input type="checkbox" id="chk5"><label for="chk5"><span class="n">6</span>자동결제를 사용으로 두고, 결제가능기한에 맞춰 설정합니다.</label></li>
-      <li><input type="checkbox" id="chk6"><label for="chk6"><span class="n">7</span>배송비 4,000원, 반품 편도 4,000원으로 설정합니다.</label></li>
-      <li><input type="checkbox" id="chk7"><label for="chk7"><span class="n">8</span>취소티켓은 현재 5개씩 설정합니다.</label></li>
-      <li><input type="checkbox" id="chk8"><label for="chk8"><span class="n">9</span>동시송출은 사용하지 않습니다.</label></li>
-      <li><input type="checkbox" id="chk9"><label for="chk9"><span class="n">10</span>저장합니다.</label></li>
-    </ol>
-
-    <h3>라이브 필독 공지 (복사해서 사용)</h3>
-    <p>셀러페이지 공지사항에서 복사해 붙여넣을 때 <b>단골맺기 내용만 빼고</b> 붙여넣습니다. 공지 본문은 아래 내용을 씁니다.</p>
-    <div class="copybox">
-      <div class="bar"><span>공지사항 본문</span><button class="btn copy" data-target="txt-notice" type="button">복사</button></div>
-      <pre id="txt-notice">🔹 구매 방법
-· 방송 중 구매창 → [구매하기] 클릭
-· 취소·변경은 방송 중 취소티켓으로만 가능
-· 방송 종료 후 추가 주문·옵션 변경 절대 불가
-
-🔹 결제 안내
-· 카드·현금 모두 가능 (수수료 저희 부담)
-· 정산서는 방송 종료 후 카톡 자동 발송
-· 정해진 기한 내 입금 필수
-· 무통장 입금: 신한 110-634-328487 (장인희)
-· 입금자명 = 주문 수령인과 동일하게 부탁드려요
-
-🔹 현금영수증
-· 카드 결제 시 결제 단계에서 바로 신청
-· 무통장 입금 시 필요하면 [문의하기]로 요청
-
-🔹 배송 안내
-· 기본 배송비 4,000원 (제주 +3,000 / 산간 +5,000)
-· 배송 정보는 '내 주문'에서 꼭 확인·입력
-· 주문 후 1~2주 소요 (상품·라이브에 따라 변동, 공휴일 제외)
-· 입고·결제 순서대로 순차 발송
-· 배송지 변경은 발송 전 미리 [문의하기]로 알려주세요
-
-🔹 처음 이용하시는 분
-· 클릭메이트 앱 설치 후 '정보 변경'에서 주소 먼저 입력
-· '내 주문' 탭에서 배송 정보 확인·수정 가능
-· 색상,사이즈 (옵션)변경 -&gt; 취소티켓 사용 후 재구매만 가능
-   (클릭메이트 시스템상 변경불가합니다)
-· 입금 완료 후 별도 확인 연락은 어려운 점 참고해 주세요 🙏
-
-🔹 반품/교환 안내
-· 라이브 특가 상품 특성상 단순 변심 반품 불가 (신중한 구매 부탁드려요)
-· 단, 불량/오배송은 [문의하기] 확인 후 교환·환불 안내
-· 수령 후 7일 이내 [문의하기]로 접수
-
-🔹 안내 및 문의
-· 상품·주문 문의는 셀러 페이지 [문의하기] 이용
-· 노쇼·비매너 고객은 입장 제한될 수 있어요
-· 본 공지사항은 구매 전 반드시 확인 부탁드리며, 미확인으로 발생하는 불이익에 대해서는 책임지기 어려운 점 양해 부탁드려요</pre>
-    </div>
-  </section>
-
   <!-- 6 -->
   <section class="step" id="s6">
     <h2><span class="no">6</span> 방송 당일</h2>
@@ -436,14 +437,14 @@ footer { color: var(--muted); font-size: 13.5px; padding: 18px 0 48px; }
 
 <script>
 // 담당자는 여기서 바꿉니다. 예: 1: "홍길동"  (비워 두면 '미정'으로 표시)
-const OWNERS = { 1: "공통", 2: "혜리", 3: "인희", 4: "공통", 5: "인희", 6: "공통", 7: "혜리" };
+const OWNERS = { 1: "공통", 2: "인희", 3: "공통", 4: "인희", 5: "혜리", 6: "공통", 7: "혜리" };
 
 const STEPS = [
   [1, "공급업체 소통·상품협의", "상품리스트 수령, 라이브 조건(수수료·부가세·배송) 확인, 신규 업체는 단톡방에 엔터넥스트 정우영과장 초대"],
-  [2, "클릭메이트 상품등록 변환", "Claude 프로젝트에 규칙과 템플릿을 세팅해 두고 업체 리스트를 일괄 변환"],
-  [3, "방송 썸네일 제작", "ChatGPT에서 4:5 썸네일 생성 후 다운로드"],
-  [4, "마케팅 소통", "방송 일정과 정보 전달, 소통"],
-  [5, "라이브 등록", "셀러 관리자 페이지에서 예약부터 저장까지 10단계, 필독 공지 붙여넣기"],
+  [2, "방송 썸네일 제작", "ChatGPT에서 4:5 썸네일 생성 후 다운로드"],
+  [3, "마케팅 소통", "방송 일정과 정보 전달, 소통"],
+  [4, "라이브 등록", "셀러 관리자 페이지에서 예약부터 저장까지 10단계, 필독 공지 붙여넣기"],
+  [5, "상품리스트 변환 및 등록", "라이브 등록 후, Claude로 업체 리스트를 클릭메이트 양식으로 변환해 상품 등록"],
   [6, "방송 당일", "방송 중 변수(채팅선정·이벤트 등) 기록"],
   [7, "방송 후 발주·정산", "3PL 발주서, 송장 입력, 정산"]
 ];
@@ -543,7 +544,7 @@ function openFromHash() {
   const h = location.hash;
   let sec = null;
   if (/^#s\d$/.test(h)) sec = document.querySelector(h);
-  if (h === "#rules") sec = document.getElementById("s2");
+  if (h === "#rules") sec = document.getElementById("rules").closest("section.step");
   if (sec) {
     if (!sec.classList.contains("open")) closeOthers(sec);
     setOpen(sec, true); syncAll();
